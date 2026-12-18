@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ITI Padrauna 154 · Join</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-page: #0f1a2b;
+            --bg-card: #16243d;
+            --bg-elevated: #1e2f4a;
+            --text-main: #f0f6ff;
+            --text-soft: #9eb3d1;
+            --teal: #2dd4bf;
+            --purple: #a78bfa;
+            --border: rgba(255, 255, 255, 0.08);
+            --radius-xl: 2rem;
+            --radius-lg: 1.4rem;
+            --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ===== FULL PAGE LOCK ===== */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: radial-gradient(circle at 20% 10%, #1b2f4d 0%, #0f1a2b 65%);
+            color: var(--text-main);
+            line-height: 1.3;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0.6rem;
+        }
+
+        /* ===== FULL SCREEN CARD (Pure Page Fit) ===== */
+        .card {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            background: radial-gradient(circle at 80% 10%, rgba(45, 212, 191, 0.12), transparent 45%),
+                        radial-gradient(circle at 20% 90%, rgba(167, 139, 250, 0.10), transparent 45%),
+                        var(--bg-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 1.6rem 1.4rem;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            text-align: center;
+            animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0.97); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== LOGO ===== */
+        .logo-wrap {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .logo-box {
+            width: clamp(80px, 14vh, 130px);
+            height: clamp(80px, 14vh, 130px);
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(45, 212, 191, 0.4);
+            box-shadow: 0 0 28px rgba(45, 212, 191, 0.18);
+            color: var(--teal);
+            font-size: clamp(0.5rem, 1.2vh, 0.8rem);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .logo-box i {
+            font-size: clamp(1.8rem, 4.5vh, 3rem);
+            color: var(--teal);
+            margin-bottom: 2px;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 4.2vh, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.6rem;
+            line-height: 1.15;
+        }
+
+        .num-badge {
+            background: linear-gradient(135deg, var(--teal), #3b9eff);
+            color: #0a1420;
+            font-size: clamp(0.8rem, 2vh, 1.3rem);
+            font-weight: 800;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            box-shadow: 0 5px 14px rgba(45, 212, 191, 0.35);
+            line-height: 1.3;
+        }
+
+        .address-line {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            font-size: clamp(0.58rem, 1.4vh, 0.9rem);
+            color: var(--text-soft);
+            border: 1px solid var(--border);
+            margin-top: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .address-line i {
+            color: var(--teal);
+        }
+
+        /* ===== TAGLINE ===== */
+        .tagline {
+            font-size: clamp(0.65rem, 1.6vh, 1rem);
+            color: #b9cef0;
+            background: rgba(45, 212, 191, 0.08);
+            padding: 0.45rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            border: 1px solid rgba(45, 212, 191, 0.18);
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 92%;
+            flex-shrink: 0;
+        }
+
+        .tagline i {
+            color: var(--teal);
+        }
+
+        /* ===== JOIN BUTTONS ===== */
+        .join-row {
+            display: flex;
+            gap: clamp(0.5rem, 2vw, 1.2rem);
+            justify-content: center;
+            width: 100%;
+            max-width: 92%;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .join-btn {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: clamp(0.6rem, 2vh, 1.3rem) 0.5rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2vh, 1.2rem);
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: clamp(70px, 13vh, 120px);
+        }
+
+        .join-btn i {
+            font-size: clamp(1.5rem, 3.8vh, 2.5rem);
+            transition: transform 0.2s;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .join-btn:hover i {
+            transform: scale(1.08);
+        }
+
+        .join-insta {
+            background: linear-gradient(145deg, #e1306c, #c13584);
+            box-shadow: 0 10px 22px -6px #e1306c80;
+        }
+
+        .join-tele {
+            background: linear-gradient(145deg, #2ea5e0, #1c8ac9);
+            box-shadow: 0 10px 22px -6px #2ea5e080;
+        }
+
+        /* ===== STUDENT NOTE ===== */
+        .note {
+            background: rgba(167, 139, 250, 0.09);
+            border-radius: var(--radius-lg);
+            padding: clamp(0.5rem, 1.4vh, 0.9rem) 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            font-size: clamp(0.65rem, 1.5vh, 0.95rem);
+            color: #d9cfff;
+            position: relative;
+            z-index: 1;
+            line-height: 1.35;
+            width: 100%;
+            max-width: 92%;
+            flex-shrink: 0;
+        }
+
+        .note i {
+            font-size: clamp(1rem, 2.2vh, 1.4rem);
+            color: var(--purple);
+            flex-shrink: 0;
+        }
+
+        .note strong {
+            color: #efe9ff;
+            font-weight: 700;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            font-size: clamp(0.55rem, 1.2vh, 0.8rem);
+            color: #6f84a3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            padding-top: 0.6rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 92%;
+            flex-shrink: 0;
+        }
+
+        .footer i {
+            color: #5f7aa3;
+        }
+
+        .footer .heart {
+            color: #e05a7a;
+        }
+
+        /* ===== RESPONSIVE TWEAKS ===== */
+        @media (max-width: 420px) {
+            body {
+                padding: 0.45rem;
+            }
+            .card {
+                padding: 1rem 0.85rem;
+                border-radius: 1.5rem;
+            }
+        }
+
+        /* Landscape phone / short screen */
+        @media (orientation: landscape) and (max-height: 520px) {
+            body {
+                padding: 0.35rem;
+            }
+            .card {
+                padding: 0.7rem 1.2rem;
+                border-radius: 1.4rem;
+                justify-content: space-between;
+            }
+            .join-row {
+                max-width: 80%;
+            }
+            .note, .tagline, .footer {
+                max-width: 96%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- ===== LOGO ===== -->
+        <div class="logo-wrap">
+            <div class="logo-box">
+                <!-- 🔽 APNA LOGO YAHAN DAALEIN: <img src="logo.png" alt="Logo"> 🔽 -->
+                <i class="fas fa-graduation-cap"></i>
+                <span>ITI<br>PADRAUNA</span>
+            </div>
+        </div>
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>
+                ITI Padrauna
+                <span class="num-badge">154</span>
+            </h1>
+            <div class="address-line">
+                <i class="fas fa-map-pin"></i>
+                <span>Gov ITI Padrauna, Kushinagar, UP 274303</span>
+            </div>
+        </div>
+
+        <!-- ===== TAGLINE ===== -->
+        <div class="tagline">
+            <i class="fas fa-users"></i>
+            <span>students channel · join & stay updated</span>
+            <i class="fas fa-bullhorn"></i>
+        </div>
+
+        <!-- ===== JOIN BUTTONS ===== -->
+        <div class="join-row">
+            <a href="#" class="join-btn join-insta" id="insta-link" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="#" class="join-btn join-tele" id="tele-link" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram</span>
+            </a>
+        </div>
+
+        <!-- ===== STUDENT NOTE ===== -->
+        <div class="note">
+            <i class="fas fa-hand-peace"></i>
+            <span><strong>Hey students!</strong> Button dabao aur channel join karo.</span>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <i class="fas fa-school"></i>
+            <span>Gov ITI Padrauna · Kushinagar · UP 274303</span>
+            <i class="fas fa-heart heart"></i>
+        </div>
+    </div>
+
+    <!-- ===== LINK SETUP ===== -->
+    <script>
+        // 👇 YAHAN APNE INSTAGRAM AUR TELEGRAM LINK DAALEIN 👇
+        const instagramLink = "#";   // Example: "https://instagram.com/your_id"
+        const telegramLink = "#";    // Example: "https://t.me/your_channel"
+
+        document.getElementById('insta-link').href = instagramLink;
+        document.getElementById('tele-link').href = telegramLink;
+
+        document.querySelectorAll('.join-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (btn.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    alert('🔗 Link jald hi add kiya jayega!');
+                }
+            });
+        });
+
+        // Zoom rokne ke liye
+        document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
