@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>ITI Padrauna 154 · Join</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         /* ===== RESET ===== */
@@ -52,7 +55,7 @@
             padding: 0.6rem;
         }
 
-        /* ===== FULL SCREEN CARD (Pure Page Fit) ===== */
+        /* ===== FULL SCREEN CARD ===== */
         .card {
             width: 100%;
             height: 100%;
@@ -106,6 +109,7 @@
             letter-spacing: 0.5px;
             text-align: center;
             line-height: 1.2;
+            overflow: hidden;
         }
 
         .logo-box i {
@@ -119,6 +123,7 @@
             height: 100%;
             object-fit: cover;
             border-radius: 50%;
+            display: block;
         }
 
         /* ===== HEADER ===== */
@@ -130,8 +135,9 @@
         }
 
         .header h1 {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
             font-size: clamp(1.5rem, 4.2vh, 2.8rem);
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.02em;
             color: #ffffff;
             display: flex;
@@ -281,15 +287,12 @@
             font-weight: 700;
         }
 
-        /* ===== FOOTER ===== */
+        /* ===== FOOTER (With Developer Credit) ===== */
         .footer {
-            font-size: clamp(0.55rem, 1.2vh, 0.8rem);
-            color: #6f84a3;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            flex-wrap: wrap;
+            gap: 0.35rem;
             border-top: 1px solid var(--border);
             padding-top: 0.6rem;
             position: relative;
@@ -299,12 +302,91 @@
             flex-shrink: 0;
         }
 
-        .footer i {
+        .footer-location {
+            font-size: clamp(0.55rem, 1.2vh, 0.8rem);
+            color: #6f84a3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-location i {
             color: #5f7aa3;
         }
 
-        .footer .heart {
+        .footer-location .heart {
             color: #e05a7a;
+        }
+
+        /* UNIQUE DEVELOPER BADGE — Chandan */
+        .dev-credit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(45, 212, 191, 0.06);
+            border: 1px solid rgba(45, 212, 191, 0.18);
+            padding: 0.3rem 0.85rem;
+            border-radius: 40px;
+            font-size: clamp(0.58rem, 1.3vh, 0.82rem);
+            color: #8aa0bd;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 18px rgba(45, 212, 191, 0.08);
+        }
+
+        .dev-credit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(45, 212, 191, 0.12) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: shimmer 3.2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            60%, 100% { transform: translateX(100%); }
+        }
+
+        .dev-credit i.dev-icon {
+            color: var(--teal);
+            font-size: clamp(0.6rem, 1.3vh, 0.8rem);
+            position: relative;
+            z-index: 1;
+        }
+
+        .dev-credit .dev-label {
+            position: relative;
+            z-index: 1;
+        }
+
+        .dev-credit .dev-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.68rem, 1.5vh, 0.95rem);
+            background: linear-gradient(135deg, #2dd4bf 0%, #60a5fa 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dev-credit i.dev-heart {
+            color: #f472b6;
+            font-size: clamp(0.55rem, 1.2vh, 0.72rem);
+            animation: beat 1.5s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.75; }
         }
 
         /* ===== RESPONSIVE TWEAKS ===== */
@@ -334,15 +416,20 @@
             .note, .tagline, .footer {
                 max-width: 96%;
             }
+            .footer {
+                flex-direction: row;
+                justify-content: center;
+                gap: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <!-- ===== LOGO ===== -->
+        <!-- ===== LOGO (Auto-loaded from URL) ===== -->
         <div class="logo-wrap">
-            <div class="logo-box">
-                <!-- 🔽 APNA LOGO YAHAN DAALEIN: <img src="logo.png" alt="Logo"> 🔽 -->
+            <div class="logo-box" id="logoBox">
+                <!-- Fallback icon — logo URL load hote hi replace ho jayega -->
                 <i class="fas fa-graduation-cap"></i>
                 <span>ITI<br>PADRAUNA</span>
             </div>
@@ -356,14 +443,14 @@
             </h1>
             <div class="address-line">
                 <i class="fas fa-map-pin"></i>
-                <span>Gov ITI Padrauna, Kushinagar, UP 274303</span>
+                <span>Gov ITI Padrauna, Kushinagar, Uttar Pradesh 274303</span>
             </div>
         </div>
 
         <!-- ===== TAGLINE ===== -->
         <div class="tagline">
             <i class="fas fa-users"></i>
-            <span>students channel · join & stay updated</span>
+            <span>Official Student Channel · Join &amp; Stay Updated</span>
             <i class="fas fa-bullhorn"></i>
         </div>
 
@@ -379,39 +466,76 @@
             </a>
         </div>
 
-        <!-- ===== STUDENT NOTE ===== -->
+        <!-- ===== STUDENT NOTE (Professional English) ===== -->
         <div class="note">
             <i class="fas fa-hand-peace"></i>
-            <span><strong>Hey students!</strong> Button dabao aur channel join karo.</span>
+            <span><strong>Welcome, Students!</strong> Tap on the Instagram or Telegram button to join the official channel.</span>
         </div>
 
         <!-- ===== FOOTER ===== -->
         <div class="footer">
-            <i class="fas fa-school"></i>
-            <span>Gov ITI Padrauna · Kushinagar · UP 274303</span>
-            <i class="fas fa-heart heart"></i>
+            <div class="footer-location">
+                <i class="fas fa-school"></i>
+                <span>Gov ITI Padrauna · Kushinagar · UP 274303</span>
+                <i class="fas fa-heart heart"></i>
+            </div>
+
+            <!-- UNIQUE DEVELOPER CREDIT -->
+            <div class="dev-credit">
+                <i class="fas fa-code dev-icon"></i>
+                <span class="dev-label">Designed &amp; Developed by</span>
+                <span class="dev-name">Chandan</span>
+                <i class="fas fa-heart dev-heart"></i>
+            </div>
         </div>
     </div>
 
     <!-- ===== LINK SETUP ===== -->
     <script>
-        // 👇 YAHAN APNE INSTAGRAM AUR TELEGRAM LINK DAALEIN 👇
-        const instagramLink = "#";   // Example: "https://instagram.com/your_id"
-        const telegramLink = "#";    // Example: "https://t.me/your_channel"
+        // ============================================================
+        // 🔽 1. LOGO URL — Apna hosted logo link yahan paste karein 🔽
+        //    Example: "https://i.ibb.co/xxxx/logo.png"
+        //    (ImgBB, Postimages, GitHub Raw, Cloudinary — koi bhi)
+        // ============================================================
+        const LOGO_URL = ""; // <-- APNA LOGO LINK YAHAN
 
+        // ============================================================
+        // 🔽 2. INSTAGRAM & TELEGRAM LINKS 🔽
+        // ============================================================
+        const instagramLink = "#";   // Example: "https://instagram.com/your_id"
+        const telegramLink  = "#";   // Example: "https://t.me/your_channel"
+
+        // ----- Apply Logo (with fallback) -----
+        const logoBox = document.getElementById('logoBox');
+        if (LOGO_URL && LOGO_URL.trim() !== "") {
+            const img = new Image();
+            img.alt = "ITI Padrauna Logo";
+            img.onload = function () {
+                // Logo successfully load hua — icon hatao, image lagao
+                logoBox.innerHTML = "";
+                logoBox.appendChild(img);
+            };
+            img.onerror = function () {
+                // Link kaam nahi kiya — fallback icon hi rahega
+                console.warn("Logo URL failed to load. Using fallback icon.");
+            };
+            img.src = LOGO_URL;
+        }
+
+        // ----- Apply Join Links -----
         document.getElementById('insta-link').href = instagramLink;
-        document.getElementById('tele-link').href = telegramLink;
+        document.getElementById('tele-link').href  = telegramLink;
 
         document.querySelectorAll('.join-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 if (btn.getAttribute('href') === '#') {
                     e.preventDefault();
-                    alert('🔗 Link jald hi add kiya jayega!');
+                    alert('🔗 Channel link will be added soon!');
                 }
             });
         });
 
-        // Zoom rokne ke liye
+        // ----- Zoom Prevention -----
         document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
         let lastTouchEnd = 0;
         document.addEventListener('touchend', function(e) {
